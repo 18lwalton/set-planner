@@ -475,25 +475,6 @@ def export_current():
     )
 
 
-@app.route("/api/export/<slug>")
-def export_saved(slug: str):
-    path = setlist_path(slug)
-    if not path.exists():
-        return jsonify({"error": "Setlist not found"}), 404
-
-    with path.open(encoding="utf-8") as handle:
-        data = json.load(handle)
-
-    filename = f"{slug}.txt"
-    content = build_export_text(data)
-    return send_file(
-        io.BytesIO(content.encode("utf-8")),
-        mimetype="text/plain",
-        as_attachment=True,
-        download_name=filename,
-    )
-
-
 @app.errorhandler(404)
 def not_found(_error):
     if request.path.startswith("/api/"):

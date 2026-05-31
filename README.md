@@ -11,11 +11,7 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-**Also required:** [ffmpeg](https://ffmpeg.org/) for automatic BPM detection when tags are missing.
-
-```bash
-brew install ffmpeg
-```
+**Also required:** [ffmpeg](https://ffmpeg.org/) for automatic BPM detection when tags are missing. Install to `~/bin` or anywhere on your PATH — MP3s stay local and are never committed to git.
 
 ## Run
 
@@ -45,6 +41,8 @@ Track name, 4:15, 124 bpm
 - BPM flow chart (Chart.js)
 - Save and load setlists (stored as JSON in `data/setlists/`)
 - Export current set as a `.txt` file
+
+**Note:** Drop your own MP3s in `data/audio_files/` locally — they are gitignored and won't be pushed to GitHub.
 
 ## Project structure
 
