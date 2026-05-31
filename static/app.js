@@ -1,5 +1,4 @@
 let bpmChart = null;
-let currentPlayingUrl = null;
 
 const addTrackForm = document.getElementById("add-track-form");
 const pasteInput = document.getElementById("paste-input");
@@ -86,7 +85,6 @@ function renderTracks(tracks) {
 }
 
 function playTrack(url, name) {
-  currentPlayingUrl = url;
   nowPlaying.classList.remove("hidden");
   nowPlayingLabel.textContent = `Now playing: ${name}`;
   audioPlayer.src = url;
