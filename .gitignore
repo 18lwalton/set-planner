@@ -1,0 +1,14 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Local data (keep folder structure, skip large/personal files)
+data/audio_files/*.mp3
+data/audio_files/.bpm_cache.json
+data/setlists/*.json
+
+# macOS
+.DS_Store

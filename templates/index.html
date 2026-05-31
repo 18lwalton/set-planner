@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div>
+        <h1>Set Planner</h1>
+        <p class="subtitle">Plan your DJ set — track length, BPM flow, and exports.</p>
+      </div>
+      <div class="saved-controls">
+        <label for="saved-sets">Saved sets</label>
+        <select id="saved-sets">
+          <option value="">Load a saved set…</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="panel">
+      <h2>Add tracks</h2>
+      <form id="add-track-form" class="add-form">
+        <div class="field">
+          <label for="track-name">Track name</label>
+          <input id="track-name" name="name" type="text" placeholder="Artist - Track" required>
+        </div>
+        <div class="field">
+          <label for="track-duration">Duration</label>
+          <input id="track-duration" name="duration" type="text" placeholder="5:30 or 330" required>
+        </div>
+        <div class="field">
+          <label for="track-bpm">BPM</label>
+          <input id="track-bpm" name="bpm" type="number" min="1" max="300" placeholder="128">
+        </div>
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+
+      <div class="divider"><span>or add from library</span></div>
+
+      <div class="library-block">
+        <div class="field grow">
+          <label for="library-select">Local audio files</label>
+          <select id="library-select">
+            <option value="">Choose a track…</option>
+          </select>
+        </div>
+        <button id="library-add-btn" type="button" class="btn btn-primary">Add from library</button>
+      </div>
+
+      <div class="divider"><span>or paste a list</span></div>
+
+      <div class="paste-block">
+        <label for="paste-input">One track per line — e.g. <code>Artist - Track | 5:30 | 128</code></label>
+        <textarea id="paste-input" rows="5" placeholder="Artist - Track | 5:30 | 128&#10;Another Track | 330 | 120&#10;Track name, 4:15, 124 bpm"></textarea>
+        <button id="import-btn" type="button" class="btn">Import</button>
+      </div>
+    </section>
+
+    <div id="message" class="message hidden" role="status"></div>
+
+    <section class="main-grid">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Track list</h2>
+          <button id="clear-btn" type="button" class="btn btn-ghost">Clear set</button>
+        </div>
+        <div id="empty-state" class="empty-state">
+          No tracks yet — add one above or paste a list.
+        </div>
+        <div class="table-wrap hidden" id="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Track</th>
+                <th>Duration</th>
+                <th>BPM</th>
+                <th>Play</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="track-rows"></tbody>
+          </table>
+        </div>
+        <div id="now-playing" class="now-playing hidden">
+          <span id="now-playing-label">Now playing</span>
+          <audio id="audio-player" controls preload="metadata"></audio>
+        </div>
+      </div>
+
+      <div class="panel stats-panel">
+        <h2>Stats</h2>
+        <dl class="stats">
+          <div>
+            <dt>Total time</dt>
+            <dd id="stat-total">0:00</dd>
+          </div>
+          <div>
+            <dt>Tracks</dt>
+            <dd id="stat-count">0</dd>
+          </div>
+          <div>
+            <dt>Avg BPM</dt>
+            <dd id="stat-avg-bpm">—</dd>
+          </div>
+          <div>
+            <dt>BPM range</dt>
+            <dd id="stat-bpm-range">—</dd>
+          </div>
+        </dl>
+        <div class="chart-wrap">
+          <h3>BPM flow</h3>
+          <canvas id="bpm-chart" aria-label="BPM flow chart"></canvas>
+          <p id="chart-empty" class="chart-empty">Add tracks with BPM values to see the flow chart.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel save-panel">
+      <div class="field grow">
+        <label for="set-name">Set name</label>
+        <input id="set-name" type="text" placeholder="Friday warm-up">
+      </div>
+      <button id="save-btn" type="button" class="btn btn-primary">Save</button>
+      <button id="export-btn" type="button" class="btn">Export .txt</button>
+    </section>
+  </div>
+</body>
+</html>
